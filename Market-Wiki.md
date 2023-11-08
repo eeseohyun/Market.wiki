@@ -4,7 +4,7 @@
 ### 📁 File
 - components
 - libs
-   - #### client  
+   - #### [client](https://github.com/eeseohyun/Market/wiki/client)  
    - #### server
 - prisma
   : prisma의 스키마 저장
