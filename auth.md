@@ -67,27 +67,54 @@ client.user.upsert() 이용 //create, update, where 기능
 ```
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   const { phone, email } = req.body;
-  const payload = phone ? { phone: +phone } : { email };
+  const user = phone ? { phone: +phone } : { email };
 
-  const user = await client.user.upsert({
+  const userInfo = await client.user.upsert({
     where: {
-      ...payload,
+      ...user,
     },
     create: {
       name: '유저',
-      ...payload,
+      ...user,
     },
     update: {},
   }); //create, update, where
-
-  console.log(user);
-  console.log(req.body);
   return res.status(200).end();
 }
 ```
+![스크린샷 2023-11-09 오전 2 04 40](https://github.com/eeseohyun/Market/assets/87015084/7a6ee846-ae18-485a-994c-22f6500fc789)
 
-3. 토큰 발급 후, User에게 random number를 부여한다.
+3. User에게 Random number 6자리를 부여한다.
 
+이때, Token 모델의 userId는 User 모델의 id를 참조한다.
+
+```
+create > data > connectOrCreate 이용 //연결과 동시에 생성도 가능하다.
+```
+
+```
+const user = phone ? { phone: +phone } : email ? { email } : null;
+const randomNum = String(Math.random()).substring(2, 8);
+const token = await client.token.create({
+    data: {
+      token: randomNum,
+      user: {
+        connectOrCreate: {
+          where: {
+            ...user,
+          },
+          create: {
+            name: '유저',
+            ...user,
+          },
+        },
+      },
+    },
+  });
+  return res.json({
+    ok: true,
+  });
+```
 4. 해당 토큰은 sms 인증을 통해 전달한다.
 
 5. 해당 토큰을 입력하여 서버에서 토큰을 확인 후, 존재하면 로그인을 진행한다.
