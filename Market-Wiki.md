@@ -4,8 +4,8 @@
 ### 📁 File
 - components
 - libs
-   - client  
-   - server
+   - #### client  
+   - #### server
 - prisma
   : prisma의 스키마 저장
 - public
