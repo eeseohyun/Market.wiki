@@ -38,7 +38,7 @@ const [auth, { loading, data, error }] = useMutation(url입력);
 
 **사용효과**
 
-코드량 감소
+코드량 감소, 클라이언트 및 서버 분리 가능
 ```
 const onValid = (validForm: EnterProps) => {
     auth(validForm);
