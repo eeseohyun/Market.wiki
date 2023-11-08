@@ -3,16 +3,16 @@
 
 ### 📁 File
 - components
-- libs
-   - #### [client](https://github.com/eeseohyun/Market/wiki/client)  
-   - #### [server](https://github.com/eeseohyun/Market/wiki/server)
+- libs <br />
+   - [client](https://github.com/eeseohyun/Market/wiki/client)  
+   - [server](https://github.com/eeseohyun/Market/wiki/server)
 - prisma
   : prisma의 스키마 저장
 - public
 - src
    - api
      : api 저장소
-     - auth
+     - [auth]()
    - chats
      : 채팅 및 채팅방 페이지
    - community
