@@ -5,7 +5,7 @@
 - components
 - libs
    - #### [client](https://github.com/eeseohyun/Market/wiki/client)  
-   - #### server
+   - #### [server](https://github.com/eeseohyun/Market/wiki/server)
 - prisma
   : prisma의 스키마 저장
 - public
