@@ -12,7 +12,7 @@
 - src
    - api
      : api 저장소
-     - [auth]()
+     - [auth](https://github.com/eeseohyun/Market/wiki/auth)
    - chats
      : 채팅 및 채팅방 페이지
    - community
