@@ -115,8 +115,8 @@ const token = await client.token.create({
     ok: true,
   });
 ```
-4. 해당 토큰은 sms 인증을 통해 전달한다.
+4. 해당 토큰을 sms / email 을 통해 전달한다.
 
-> Twilio 서비스 이용
+> Twilio / SendGrid 서비스 이용
 
 5. 해당 토큰을 입력하여 서버에서 토큰을 확인 후, 존재하면 로그인을 진행한다.
