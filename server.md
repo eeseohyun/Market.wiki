@@ -8,23 +8,28 @@
 
 **사용방법**
 ```
-withHandler('POST', 함수명)
+withHandler('POST', 함수명, true/false);
 ```
 
 **설명**
 
-총 2개의 인자
+총 3개의 인자
 - method : 데이터 api의 method를 받음 (`GET`, `POST`, `DELETE` 등)
 - fn : request와 response를 받는 함수
+- isLogin : 로그인 여부 파악
 
 ```
 export default function withHandler(
   method: 'GET' | 'POST' | 'DELETE',
-  fn: (req: NextApiRequest, res: NextApiResponse) => void
+  fn: (req: NextApiRequest, res: NextApiResponse) => void,
+  isLogin : boolean
 ) {
   return async function (req: NextApiRequest, res: NextApiResponse) {
     if (req.method !== method) {
       return res.status(405).end();
+    }
+    if (isLogin && !req.session.user) {
+      return res.status(401).json({ ok: false });
     }
     try {
       await fn(req, res);
