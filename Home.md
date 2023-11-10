@@ -13,7 +13,7 @@
    - api
      : api 저장소
      - [auth](https://github.com/eeseohyun/Market/wiki/auth)
-     - [confirm]()
+     - [confirm](https://github.com/eeseohyun/Market/wiki/confrim)
      - [user]()
    - chats
      : 채팅 및 채팅방 페이지
