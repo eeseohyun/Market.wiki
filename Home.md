@@ -15,7 +15,7 @@
      - [auth](https://github.com/eeseohyun/Market/wiki/auth)
      - [confirm](https://github.com/eeseohyun/Market/wiki/confrim)
      - [user](https://github.com/eeseohyun/Market/wiki/user)
-     - [items]()
+     - [items](https://github.com/eeseohyun/Market/wiki/items)
    - chats
      : 채팅 및 채팅방 페이지
    - community
