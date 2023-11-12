@@ -39,7 +39,7 @@ async function handler(
 export default withApiSession(withHandler({ methods: ['GET','POST'], fn: handler }));
 ```
 
-**2. [id].ts**
+**2. [id] / index.ts**
 
 해당 데이터 및 유저 데이터를 불러오고 관련 데이터를 불러오는 api
 
@@ -70,4 +70,59 @@ const terms = item?.name.split(' ').map((word) => ({
       contains: word,
     },
   }));
+```
+좋아요 확인 여부 (`true` / `false` 반환)
+
+- 해당 게시물 id
+- 유저 id
+
+```
+const isLiked = Boolean(
+    await client.favorite.findFirst({
+      where: {
+        itemId: item?.id,
+        userId: user?.id,
+      },
+      select: {
+        id: true,
+      },
+    })
+  );
+```
+
+
+**3. [id] / favorite.ts**
+
+게시물 좋아요 및 좋아요 취소 api
+
+게시물의 존재 여부로 좋아요 삭제 및 추가 등록
+
+- 존재한다면, 삭제 => ✅ id 또는 유니크한 속성으로만 삭제 가능
+```
+ if (exist) {
+    await client.favorite.delete({
+      where: {
+        id: exist.id,
+      },
+    });
+```
+
+- 존재하지 않을 경우, 생성
+```
+else {
+    await client.favorite.create({
+      data: {
+        user: {
+          connect: {
+            id: user?.id,
+          },
+        },
+        item: {
+          connect: {
+            id: +id!,
+          },
+        },
+      },
+    });
+  }
 ```
