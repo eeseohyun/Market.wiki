@@ -39,6 +39,21 @@ async function handler(
 export default withApiSession(withHandler({ methods: ['GET','POST'], fn: handler }));
 ```
 
+추가. 좋아요 수 반환
+- `_count` 매개변수 사용
+
+```
+const items = await client.items.findMany({
+      include: {
+        _count: {
+          select: {
+            favorite: true,
+          },
+        },
+      },
+    });
+```
+
 **2. [id] / index.ts**
 
 해당 데이터 및 유저 데이터를 불러오고 관련 데이터를 불러오는 api
