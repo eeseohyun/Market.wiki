@@ -21,12 +21,13 @@ const post = await client.post.create({
 }
 ```
 
-**2. [id].ts**
+**2. [id] / index.ts**
 
-해당 질문의 상세 내용으로 
+해당 질문의 상세 내용을 받아오는 api로 
 - 유저 정보 (`id`, `name`, `avatar`)
 - 답글들 (`answer`, `id`, 해당 답글의 유저정보)
 - 갯수 (답글들 `answers`, 궁금해요 `wonder`)
+- 궁금해요 여부
 
 ```
  const post = await client.post.findUnique({
@@ -62,6 +63,56 @@ const post = await client.post.create({
       },
     },
   });
-  res.json({ ok: true, post });
+  const isWondered = Boolean(
+    await client.wonder.findFirst({
+      where: {
+        postId: +id!,
+        userId: user?.id,
+      },
+      select: {
+        id: true,
+      },
+    })
+  );
+  res.json({ ok: true, post, isWondered });
 }
+```
+
+**3. [id] / wonder.ts**
+
+궁금해요 버튼 요청 api로
+좋아요와 로직은 같다.
+```
+  const alreadyExist = await client.wonder.findFirst({
+    where: {
+      userId: user?.id,
+      postId: +id!,
+    },
+    select: {
+      id: true,
+    },
+  });
+  if (alreadyExist) {
+    await client.wonder.delete({
+      where: {
+        id: alreadyExist.id,
+      },
+    });
+  } else {
+    await client.wonder.create({
+      data: {
+        user: {
+          connect: {
+            id: user?.id,
+          },
+        },
+        post: {
+          connect: {
+            id: +id!,
+          },
+        },
+      },
+    });
+  }
+  res.json({ ok: true });
 ```
