@@ -77,6 +77,12 @@ const post = await client.post.create({
   res.json({ ok: true, post, isWondered });
 }
 ```
+![스크린샷 2023-11-17 오전 1 30 52](https://github.com/eeseohyun/Market/assets/87015084/5750e837-5512-4cf9-bab6-80b0257a2af5)
+
+수정 ) <br />
+답변들을 모두 불러오지 않을 것임!
+- 페이지네이션
+- 무한스크롤
 
 **3. [id] / wonder.ts**
 
@@ -115,4 +121,30 @@ const post = await client.post.create({
     });
   }
   res.json({ ok: true });
+```
+
+
+**4. [id] / answers.ts**
+
+- 답변 post api
+- query.id로 해당 질문글(`post`)와 연결한다.
+```
+ const newAnswer = await client.answer.create({
+    data: {
+      user: {
+        connect: {
+          id: user?.id,
+        },
+      },
+      post: {
+        connect: {
+          id: +id!,
+        },
+      },
+      answer,
+    },
+  });
+  if (!answer) {
+  } //404
+  res.json({ ok: true, answer: newAnswer });
 ```
