@@ -17,6 +17,7 @@
      - [user](https://github.com/eeseohyun/Market/wiki/user)
      - [items](https://github.com/eeseohyun/Market/wiki/items)
      - [posts](https://github.com/eeseohyun/Market/wiki/posts)
+     - [streams]()
    - chats
      : 채팅 및 채팅방 페이지
    - community
