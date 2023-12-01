@@ -87,3 +87,8 @@ const form = new FormData();
         body: form,
       });
 ```
+
+업로드가 완료되면 다음과 같음
+<img width="759" alt="스크린샷 2023-12-01 오후 8 47 01" src="https://github.com/eeseohyun/Market/assets/87015084/9dee2bb6-7501-4e7e-b49e-9f39c0be6496">
+<img width="759" alt="스크린샷 2023-12-01 오후 8 47 40" src="https://github.com/eeseohyun/Market/assets/87015084/0dedb175-cf55-47ec-b4cf-bc109c875381">
+<img width="652" alt="스크린샷 2023-12-01 오후 8 48 40" src="https://github.com/eeseohyun/Market/assets/87015084/8d543fab-23e4-436e-a70e-d20e7768c4c2">
