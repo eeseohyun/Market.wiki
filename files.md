@@ -92,3 +92,21 @@ const form = new FormData();
 <img width="759" alt="스크린샷 2023-12-01 오후 8 47 01" src="https://github.com/eeseohyun/Market/assets/87015084/9dee2bb6-7501-4e7e-b49e-9f39c0be6496">
 <img width="759" alt="스크린샷 2023-12-01 오후 8 47 40" src="https://github.com/eeseohyun/Market/assets/87015084/0dedb175-cf55-47ec-b4cf-bc109c875381">
 <img width="652" alt="스크린샷 2023-12-01 오후 8 48 40" src="https://github.com/eeseohyun/Market/assets/87015084/8d543fab-23e4-436e-a70e-d20e7768c4c2">
+
+
+
+- **사진 불러오기**
+<img width="656" alt="스크린샷 2023-12-04 오후 4 50 20" src="https://github.com/eeseohyun/Market/assets/87015084/78550786-fec9-4d23-a40f-14f9a4afed20">
+
+- image_id : user.avatar로 id를 불러오기
+- variant_name : 기본 public
+
+Cloudflare 이미지는 다양한 사용을 고려하여 이미지 크기를 조정하는 방법을 지정하는 variants을 지원합니다. (최대 `20`개까지 가능)<br />
+각 variants에는 크기가 조정된 이미지의 너비와 높이를 포함한 속성이 있습니다.
+
+<img width="662" alt="스크린샷 2023-12-04 오후 4 52 37" src="https://github.com/eeseohyun/Market/assets/87015084/0acfd525-4074-4c85-8947-fe3f506fcf6c">
+
+- `Scale down` : 이미지는 주어진 너비 또는 높이에 완전히 맞도록 크기가 축소되지만 확대되지는 않습니다.
+- `Contain` : 이미지는 가로 세로 비율을 유지하면서 주어진 너비 또는 높이 내에서 가능한 한 크게 크기 조정(축소 또는 확대)됩니다.
+- `Cover` : 너비와 높이로 지정된 전체 영역을 정확히 채우도록 이미지 크기가 조정되고 필요한 경우 잘립니다.
+- `Crop` : 너비와 높이로 지정된 영역에 맞게 이미지가 축소되고 잘립니다.
